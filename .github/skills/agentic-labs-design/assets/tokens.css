@@ -1,0 +1,141 @@
+/* Agentic Labs design tokens — inline this block into each standalone page. */
+
+:root {
+  color-scheme: light;
+
+  /* Microsoft palette */
+  --ms-blue: #0078d4;
+  --ms-blue-dark: #005a9e;
+  --ms-green: #107c10;
+  --ms-orange: #d83b01;
+  --ms-yellow: #ffb900;
+
+  /* Neutrals */
+  --bg: #faf9f8;
+  --surface: #ffffff;
+  --surface-soft: #f3f2f1;
+  --border: #e1dfdd;
+  --border-strong: #c8c6c4;
+  --text: #201f1e;
+  --text-muted: #605e5c;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 8px 24px rgba(0, 0, 0, .06);
+  --shadow-hover: 0 2px 4px rgba(0, 0, 0, .08), 0 16px 40px rgba(0, 0, 0, .10);
+  --overlay: rgba(250, 249, 248, .86);
+
+  /* Type */
+  --font-text: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont,
+    system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI",
+    -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: "Cascadia Code", Consolas, "Courier New", Courier, monospace;
+
+  /* Shape */
+  --radius: 8px;
+  --radius-pill: 999px;
+  --measure: 62ch;
+  --content-width: 820px;
+
+  /* Console — identical in both themes; only the two fills darken */
+  --console-bg: #1b1a19;
+  --console-head: #252423;
+  --console-border: #3b3a39;
+  --console-text: #f3f2f1;
+  --console-muted: #a19f9d;
+  --console-accent: #4cabf5;
+  --console-ok: #6ccb6c;
+}
+
+/* Dark payload is written twice on purpose: once as the system-preference
+   fallback (only while the reader has made no explicit choice), once for the
+   value the theme switch writes to [data-theme]. Keep the two blocks in sync. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --ms-blue: #4cabf5;
+    --ms-blue-dark: #2b88d8;
+    --ms-green: #6ccb6c;
+    --ms-orange: #f1704a;
+    --ms-yellow: #ffcf3d;
+
+    --bg: #1b1a19;
+    --surface: #252423;
+    --surface-soft: #2d2c2b;
+    --border: #3b3a39;
+    --border-strong: #4f4d4b;
+    --text: #f3f2f1;
+    --text-muted: #a19f9d;
+
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
+    --shadow-hover: 0 2px 4px rgba(0, 0, 0, .45), 0 16px 40px rgba(0, 0, 0, .45);
+    --overlay: rgba(27, 26, 25, .88);
+
+    --console-bg: #141313;
+    --console-head: #1f1e1d;
+  }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ms-blue: #4cabf5;
+  --ms-blue-dark: #2b88d8;
+  --ms-green: #6ccb6c;
+  --ms-orange: #f1704a;
+  --ms-yellow: #ffcf3d;
+
+  --bg: #1b1a19;
+  --surface: #252423;
+  --surface-soft: #2d2c2b;
+  --border: #3b3a39;
+  --border-strong: #4f4d4b;
+  --text: #f3f2f1;
+  --text-muted: #a19f9d;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
+  --shadow-hover: 0 2px 4px rgba(0, 0, 0, .45), 0 16px 40px rgba(0, 0, 0, .45);
+  --overlay: rgba(27, 26, 25, .88);
+
+  --console-bg: #141313;
+  --console-head: #1f1e1d;
+}
+
+/* ── Theme switch — fixed pill, bottom-left, present on every page ── */
+.theme-switch {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 300;
+  display: flex;
+  gap: 3px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow);
+}
+
+.ts-opt {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--text-muted);
+  transition: background .15s ease, color .15s ease;
+}
+
+.ts-opt:hover { background: var(--surface-soft); color: var(--text); }
+.ts-opt.active { background: var(--ms-blue); color: var(--bg); }
+.ts-opt.active:hover { background: var(--ms-blue); color: var(--bg); }
+
+@media (max-width: 680px) {
+  .theme-switch { left: 12px; bottom: 12px; }
+}
