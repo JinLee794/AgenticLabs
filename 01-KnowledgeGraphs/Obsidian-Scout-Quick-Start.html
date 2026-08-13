@@ -583,6 +583,7 @@ Every structured note includes properties for type, status, owner, customer, imp
           <li><label><input type="checkbox" data-s="2"><span>Run the read test and confirm Scout repeats the rules from SCOUT.md</span></label></li>
           <li><label><input type="checkbox" data-s="2"><span>Run the write test, confirm the note appears in Obsidian, then delete the test note</span></label></li>
           <li><label><input type="checkbox" data-s="2"><span>Run the starter-content prompt and inspect every file Scout reports creating</span></label></li>
+          <li><label><input type="checkbox" data-s="2"><span>Keep the opening line at the bottom of this step somewhere you can reach it</span></label></li>
         </ul>
 
         <h3 class="sub">Test that Scout can read</h3>
@@ -618,6 +619,27 @@ Do not add properties yet; I will do that in step 3. When finished, list every f
         </figure>
 
         <div class="note"><b>Does Obsidian need to be open?</b> No. Scout reads and writes the files on disk either way. Keeping Obsidian open just lets you watch changes appear live.</div>
+
+        <h3 class="sub">Coming back to the vault</h3>
+        <p class="why">Approving folder access is remembered. The <b>path is not</b> — a brand-new chat starts with no idea where your vault is, and <code class="inline">SCOUT.md</code> cannot tell it, because Scout has to find the vault before it can read that file. So the path is the one thing you supply; <code class="inline">SCOUT.md</code> restores everything else.</p>
+
+        <div class="prompt">
+          <div class="prompt-top"><span class="prompt-tag">Open every new chat with this</span><button class="copy" type="button">Copy</button></div>
+          <p>My Obsidian vault is at C:\Users\&lt;you&gt;\Scout-Knowledge-Base. Read SCOUT.md first and follow those rules for everything in this conversation.</p>
+        </div>
+
+        <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Where you are</th><th>What carries the path</th></tr></thead>
+          <tbody>
+            <tr><td><b>A new chat</b></td><td>The opening line above, sent first</td></tr>
+            <tr><td><b>A chat already working on the vault</b></td><td>Nothing — it still knows</td></tr>
+            <tr><td><b>A scheduled automation</b></td><td>Its own step text, since it has no chat to inherit from</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <div class="note">Every remaining prompt in this guide is written for a chat that <b>already knows your vault</b>. If you paste one into a fresh chat, send the opening line first. Keeping a single long-running chat for vault work saves you doing that repeatedly.</div>
 
         <div class="check"><span class="tick">✓</span><p><b>Checkpoint —</b> Scout reads your rules, creates a visible test note, and your Customers/ and Projects/ folders now contain linked fictional starter notes.</p></div>
       </div>
@@ -956,6 +978,7 @@ Do not add properties yet; I will do that in step 3. When finished, list every f
       <details class="faq"><summary>Do I need a paid Obsidian plan?</summary><p>No. Vaults, properties, templates, Graph View, Bases, Canvas and Daily Notes all work on the free personal plan. Paid Sync only matters if you want the vault mirrored across devices.</p></details>
       <details class="faq"><summary>Do I need to install plugins?</summary><p>No. This guide uses only built-in features — which matters on managed work machines where community plugins may be blocked.</p></details>
       <details class="faq"><summary>Does Obsidian need to be open for Scout to work?</summary><p>No. Scout reads the files from disk. Keeping Obsidian open just lets you watch changes appear.</p></details>
+      <details class="faq"><summary>How does Scout remember where my vault is?</summary><p>It remembers the folder <i>permission</i>, not the location. A new chat starts without the path, so open it with the line at the end of step 2 — that points Scout at the vault and tells it to read <code class="inline">SCOUT.md</code>, which restores every other rule. A scheduled automation has no chat history at all, so its step text has to include the full path itself.</p></details>
       <details class="faq"><summary>What if I change AI assistants later?</summary><p>Nothing breaks. Your vault is plain text files that belong to you and live independently of any assistant. That is the main reason to build it this way.</p></details>
       <details class="faq"><summary>How do I stop Scout creating inconsistent notes?</summary><p>Two things: a specific SCOUT.md, and a template Scout is always told to follow. Vague instructions produce vague notes.</p></details>
       <details class="faq"><summary>Can a team share one knowledge base?</summary><p>Yes — put the vault on a shared drive or in source control. A good pattern is a personal vault plus a shared one, promoting only reviewed content across.</p></details>
